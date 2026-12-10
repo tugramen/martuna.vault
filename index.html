@@ -6,42 +6,42 @@
 <title>MARTUNA</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{position:fixed;top:0;left:0;width:100%;height:100%;max-height:100%;margin:0;padding:0;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;background:#070d0b;color:#e2e8f0;font-family:-apple-system,'SF Pro Display',system-ui,sans-serif}
-.app{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom) 12px}
-.top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;background:#0b1411;border:1px solid #065f46;border-radius:14px;padding:8px 12px;margin-top:8px}
-.brand{font-weight:900;font-size:15px;color:#34d399;letter-spacing:.6px}
-.tbtns{display:flex;gap:5px}
-.tbtn{background:#022c22;border:1px solid #065f46;color:#a7f3d0;padding:4px 9px;border-radius:99px;font-weight:700;font-size:11px}
+html,body{position:fixed;top:0;left:0;width:100%;height:100%;max-height:100%;margin:0;padding:0;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;background:#050a08;color:#e2e8f0;font-family:-apple-system,'SF Pro Display',system-ui,sans-serif}
+.app{width:100%;height:100%;display:flex;flex-direction:column;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 10px) 12px}
+.top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,#0d1915,#09120f);border:1px solid #065f46;border-radius:16px;padding:10px 14px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.brand{font-weight:900;font-size:17px;color:#34d399;letter-spacing:1px}
+.tbtns{display:flex;align-items:center;gap:6px}
+.tbtn{background:#022c22;border:1px solid #065f46;color:#a7f3d0;padding:5px 11px;border-radius:99px;font-weight:800;font-size:12px}
 .tbtn.act{background:#10b981;color:#022c22;border-color:#10b981}
-.main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:hidden;padding:8px 0}
-.card{background:#0b1411;border:1px solid #065f46;border-radius:16px;padding:14px}
-.ctitle{font-size:15px;font-weight:800;color:#34d399;margin:0 0 10px}
-input,select,textarea{width:100%;background:#040807;border:1px solid #115e59;color:#f8fafc;padding:10px;border-radius:10px;font-size:16px;margin-bottom:8px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:#10b981}
-.row{display:flex;gap:8px;align-items:center}
-.btn{width:100%;border:0;padding:11px;border-radius:10px;font-weight:800;font-size:15px;margin-bottom:6px}
-.btn-g{background:#10b981;color:#022c22}
-.btn-y{background:#facc15;color:#090d0c}
-.btn-o{background:#040807;border:1px solid #10b981;color:#34d399}
-.btn-r{background:#f97316;color:#fff;padding:5px 10px;border:0;border-radius:99px;font-weight:700;font-size:11px}
-.pill-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
-.pill-btn{background:#022c22;border:1px solid #10b981;color:#34d399;padding:6px 14px;border-radius:99px;font-weight:800;font-size:12px}
-.pill-del{background:#1c1917;border:1px solid #f97316;color:#fdba74;padding:6px 14px;border-radius:99px;font-weight:800;font-size:12px}
-.fname{font-size:12px;color:#a7f3d0;font-family:monospace;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.out{background:#030706;border:1px dashed #065f46;padding:10px;border-radius:10px;font-family:monospace;font-size:13px;color:#6ee7b7;word-break:break-all;margin-bottom:8px}
-.note{font-size:12px;color:#6ee7b7;margin-top:2px}
-.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#10b981;color:#022c22;padding:9px 16px;border-radius:99px;font-weight:800;font-size:13px;z-index:99;display:none}
+.main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.card{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#0c1713,#08100d);border:1px solid #065f46;border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.ctitle{font-size:16px;font-weight:800;color:#34d399;margin:0}
+input,select,textarea{width:100%;background:#040907;border:1px solid #115e59;color:#f8fafc;padding:10px 12px;border-radius:12px;font-size:16px;margin:0;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#10b981;box-shadow:0 0 0 2px rgba(16,185,129,.2)}
+.row{display:flex;align-items:center;gap:8px}
+.btn{width:100%;border:0;padding:11px;border-radius:12px;font-weight:800;font-size:15px;margin:0}
+.btn-g{background:linear-gradient(180deg,#10b981,#059669);color:#022c22}
+.btn-y{background:linear-gradient(180deg,#facc15,#eab308);color:#090d0c}
+.btn-o{background:#040907;border:1px solid #10b981;color:#34d399}
+.btn-r{background:#f97316;color:#fff;padding:6px 10px;border:0;border-radius:8px;font-weight:700;font-size:12px}
+.pill{border:0;padding:7px 14px;border-radius:99px;font-weight:800;font-size:13px;white-space:nowrap}
+.pill-g{background:#022c22;border:1px solid #10b981;color:#34d399}
+.pill-r{background:#291408;border:1px solid #f97316;color:#fdba74}
+.fbadge{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:#a7f3d0;background:#040907;border:1px solid #134e4a;padding:7px 10px;border-radius:99px}
+.out{background:#030706;border:1px dashed #065f46;padding:10px 12px;border-radius:12px;font-family:monospace;font-size:13px;color:#6ee7b7;word-break:break-all;margin:0}
+.note{font-size:12px;color:#6ee7b7;margin:0}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#10b981;color:#022c22;padding:10px 18px;border-radius:99px;font-weight:800;font-size:14px;z-index:99;display:none}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;align-items:center;justify-content:center;padding:12px}
-.mbox{width:100%;max-width:520px;max-height:86%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#08100e;border:1px solid #10b981;border-radius:16px;padding:14px}
+.mbox{width:100%;max-width:540px;max-height:88%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#08100e;border:1px solid #10b981;border-radius:18px;padding:14px}
 .mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.mtitle{font-size:16px;font-weight:900;color:#34d399}
-.xbtn{background:#1e293b;color:#fff;border:0;border-radius:99px;padding:5px 11px;font-weight:800;font-size:12px}
-.sec{background:#0b1512;border:1px solid #065f46;border-radius:12px;padding:12px;margin-bottom:10px}
-.stitle{font-size:13px;font-weight:800;color:#34d399;margin:0 0 8px}
+.mtitle{font-size:17px;font-weight:900;color:#34d399}
+.xbtn{background:#1e293b;color:#fff;border:0;border-radius:99px;padding:5px 12px;font-weight:800}
+.sec{background:#0b1512;border:1px solid #065f46;border-radius:14px;padding:12px;margin-bottom:10px}
+.stitle{font-size:14px;font-weight:800;color:#34d399;margin:0 0 8px}
 .uitem{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#040807;border:1px solid #115e59;border-radius:10px;padding:8px 10px;margin-bottom:6px}
 .uname{font-size:13px;font-weight:800;color:#f8fafc}
-.uurl{font-size:11px;color:#34d399;word-break:break-all}
-@media (min-width:768px){.main{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}}
+.uurl{font-size:12px;color:#34d399;word-break:break-all}
+@media (min-width:768px){.main{flex-direction:row}.card{height:100%}}
 </style>
 </head>
 <body>
@@ -58,26 +58,26 @@ input:focus,select:focus,textarea:focus{border-color:#10b981}
 <div class="card">
 <div class="ctitle" id="tLic">1. Imzali Lisans Uretici</div>
 <select id="prjSel" onchange="pickPrj()"></select>
-<input id="licApp" value="SIDE" placeholder="Proje Kodu">
-<div class="row" style="margin-bottom:8px">
-<select id="licDur" style="margin-bottom:0">
+<input id="licApp" value="SIDE" placeholder="Project Code">
+<div class="row">
+<select id="licDur">
 <option value="7">7 Days</option>
 <option value="30">30 Days</option>
 <option value="365">1 Year</option>
 <option value="0">Lifetime</option>
 </select>
-<button class="btn btn-y" style="margin-bottom:0" onclick="genLic()">Generate</button>
+<button class="btn btn-y" onclick="genLic()">Generate</button>
 </div>
 <div class="out" id="licOut">...</div>
-<button class="btn btn-o" style="margin-bottom:0" onclick="copyLic()">Copy License</button>
+<button class="btn btn-o" onclick="copyLic()">Copy License</button>
 </div>
 <div class="card">
 <div class="ctitle" id="tVlt">2. AES-256 Kasa Kilitleyici (.mrn)</div>
 <input type="file" id="vFile" style="display:none" onchange="onFilePick()">
-<div class="pill-row">
-<button type="button" class="pill-btn" onclick="document.getElementById('vFile').click()">Dosya Sec</button>
-<button type="button" class="pill-del" onclick="clearFile()">Dosya Sil</button>
-<span class="fname" id="fName">Secili dosya yok</span>
+<div class="row">
+<button class="pill pill-g" onclick="document.getElementById('vFile').click()">Dosya Sec</button>
+<button class="pill pill-r" onclick="clearFile()">Dosya Sil</button>
+<div class="fbadge" id="fBadge">Secili dosya yok</div>
 </div>
 <input type="password" id="vPass" placeholder="Vault File Password">
 <button class="btn btn-g" onclick="lockFile()">Lock to Vault (.mrn)</button>
@@ -89,27 +89,27 @@ input:focus,select:focus,textarea:focus{border-color:#10b981}
 <div class="modal" id="pwModal">
 <div class="mbox" style="max-width:360px">
 <div class="mhead"><div class="mtitle">Admin Login</div><button class="xbtn" onclick="closeModal('pwModal')">X</button></div>
-<input type="password" id="admPwIn" placeholder="Admin Password">
-<button class="btn btn-g" style="margin-bottom:0" onclick="checkAdmPw()">Login</button>
+<input type="password" id="admPwIn" style="margin-bottom:8px" placeholder="Admin Password">
+<button class="btn btn-g" onclick="checkAdmPw()">Login</button>
 </div>
 </div>
 <div class="modal" id="admModal">
 <div class="mbox">
 <div class="mhead"><div class="mtitle">Admin Vault</div><button class="xbtn" onclick="closeModal('admModal')">X</button></div>
-<div class="sec"><div class="stitle">Locked Files (.mrn)</div><input type="password" id="decPass" placeholder="Enter File Password to Unlock"><div id="fileList"><div class="out" style="margin-bottom:0">Ready</div></div></div>
-<div class="sec"><div class="stitle">Project URLs</div><div id="urlList"></div><input id="uName" placeholder="Project Name"><input id="uCode" placeholder="License Code"><input id="uLink" placeholder="URL"><button class="btn btn-g" onclick="addUrl()">+ Add URL</button></div>
-<div class="sec"><div class="stitle">Secret Notes</div><textarea id="secNotes" rows="3" placeholder="Secret Notes..."></textarea><div class="row"><button class="btn btn-g" style="margin-bottom:0" onclick="saveVault()">Save All</button><button class="btn btn-o" style="margin-bottom:0" onclick="copyNotes()">Copy</button></div></div>
-<div class="sec" style="margin-bottom:0"><div class="stitle">Admin Password</div><div class="row"><input type="password" id="newPass" style="margin-bottom:0" placeholder="New Admin Password"><button class="btn btn-y" style="width:auto;padding:0 16px;margin-bottom:0" onclick="updPass()">Update</button></div></div>
+<div class="sec"><div class="stitle">Locked Files (.mrn)</div><input type="password" id="decPass" style="margin-bottom:8px" placeholder="Enter File Password to Unlock"><div id="fileList"><div class="out">Ready</div></div></div>
+<div class="sec"><div class="stitle">Project Codes &amp; URLs</div><div id="urlList"></div><input id="uCode" style="margin-bottom:8px" placeholder="Code (e.g. SIDE)"><input id="uLink" style="margin-bottom:8px" placeholder="URL"><button class="btn btn-g" onclick="addUrl()">+ Add Project</button></div>
+<div class="sec"><div class="stitle">Secret Notes</div><textarea id="secNotes" rows="3" style="margin-bottom:8px" placeholder="Secret Notes..."></textarea><div class="row"><button class="btn btn-g" onclick="saveVault()">Save All</button><button class="btn btn-o" onclick="copyNotes()">Copy</button></div></div>
+<div class="sec" style="margin-bottom:0"><div class="stitle">Admin Password</div><div class="row"><input type="password" id="newPass" placeholder="New Admin Password"><button class="btn btn-y" style="width:auto;padding:0 16px" onclick="updPass()">Update</button></div></div>
 </div>
 </div>
 <script>
 var SEC="MAREN_MASTER_HMAC_2027_KEY";
 var DEF_URLS=[
-{name:"SIDE",code:"SIDE",url:atob("aHR0cHM6Ly9jb3NrdW5zaWRlLmNvc2tpbmVrdW4xMC53b3JrZXJzLmRldi8=")},
-{name:"COFF",code:"COFF",url:atob("aHR0cHM6Ly9tYXJ0dW5hLWNvZmZlZS5jb3NraW5la3VuMTAud29ya2Vycy5kZXYv")},
-{name:"AUTO",code:"AUTO",url:atob("aHR0cHM6Ly9hdXRvLXNob3djYXNlLmNvc2tpbmVrdW4xMC53b3JrZXJzLmRldi8=")},
-{name:"CALL",code:"CALL",url:atob("aHR0cHM6Ly9tYXJlbi1jYWxsLWFpLmNvc2tpbmVrdW4xMC53b3JrZXJzLmRldi8=")},
-{name:"SAAS",code:"SAAS",url:atob("aHR0cHM6Ly9tYXJlbi1zYWFzLXBvcnRhbC5jb3NraW5la3VuMTAud29ya2Vycy5kZXYv")}
+{code:"SIDE",url:atob("aHR0cHM6Ly9jb3NrdW5zaWRlLmNvc2tpbmVrdW4xMC53b3JrZXJzLmRldi8=")},
+{code:"COFF",url:atob("aHR0cHM6Ly9tYXJ0dW5hLWNvZmZlZS5jb3NraW5la3VuMTAud29ya2Vycy5kZXYv")},
+{code:"AUTO",url:atob("aHR0cHM6Ly9hdXRvLXNob3djYXNlLmNvc2tpbmVrdW4xMC53b3JrZXJzLmRldi8=")},
+{code:"CALL",url:atob("aHR0cHM6Ly9tYXJlbi1jYWxsLWFpLmNvc2tpbmVrdW4xMC53b3JrZXJzLmRldi8=")},
+{code:"SAAS",url:atob("aHR0cHM6Ly9tYXJlbi1zYWFzLXBvcnRhbC5jb3NraW5la3VuMTAud29ya2Vycy5kZXYv")}
 ];
 var rawSt=localStorage.getItem("mrn_vault_offline");
 var ST=rawSt?JSON.parse(rawSt):{pass:"martunaJ",urls:DEF_URLS,notes:"",files:[]};
@@ -120,10 +120,7 @@ document.getElementById("bEn").className=l==="en"?"tbtn act":"tbtn";
 document.getElementById("bTr").className=l==="tr"?"tbtn act":"tbtn";
 document.getElementById("tLic").textContent=l==="tr"?"1. \u0130mzal\u0131 Lisans \u00dcretici":"1. Signed License Generator";
 document.getElementById("tVlt").textContent=l==="tr"?"2. AES-256 Kasa Kilitleyici (.mrn)":"2. AES-256 Vault Locker (.mrn)";
-document.getElementById("fName").textContent=document.getElementById("vFile").files[0]?document.getElementById("vFile").files[0].name:(l==="tr"?"Secili dosya yok":"No file selected");
 }
-function onFilePick(){var f=document.getElementById("vFile").files[0];document.getElementById("fName").textContent=f?f.name:"Secili dosya yok";}
-function clearFile(){document.getElementById("vFile").value="";document.getElementById("fName").textContent="Secili dosya yok";toast("Dosya temizlendi");}
 function genLic(){
 var app=(document.getElementById("licApp").value||"SIDE").trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
 var days=parseInt(document.getElementById("licDur").value,10);
@@ -139,6 +136,8 @@ document.getElementById("licOut").textContent="MRN-"+msg+"-"+hex.toUpperCase();
 }
 function copyLic(){navigator.clipboard.writeText(document.getElementById("licOut").textContent);toast("Kopyaland\u0131!");}
 function pickPrj(){var v=document.getElementById("prjSel").value;if(v)document.getElementById("licApp").value=v;}
+function onFilePick(){var f=document.getElementById("vFile").files[0];document.getElementById("fBadge").textContent=f?f.name:"Secili dosya yok";}
+function clearFile(){document.getElementById("vFile").value="";document.getElementById("fBadge").textContent="Secili dosya yok";toast("Dosya temizlendi");}
 function lockFile(){
 var f=document.getElementById("vFile").files[0],pw=document.getElementById("vPass").value;
 if(!f||!pw){toast("Dosya ve \u015fifre girin!");return;}
@@ -167,8 +166,8 @@ if(document.getElementById("admPwIn").value!==ST.pass){toast("Hatal\u0131 \u015e
 closeModal("pwModal");document.getElementById("admModal").style.display="flex";renderAll();
 }
 function addUrl(){
-var n=document.getElementById("uName").value.trim(),c=document.getElementById("uCode").value.trim().toUpperCase(),u=document.getElementById("uLink").value.trim();
-if(!n||!c)return;ST.urls.push({name:n,code:c,url:u||atob("aHR0cHM6Ly8=")});persist();toast("URL eklendi!");
+var c=document.getElementById("uCode").value.trim().toUpperCase(),u=document.getElementById("uLink").value.trim();
+if(!c)return;ST.urls.push({code:c,url:u||atob("aHR0cHM6Ly8=")});persist();toast("Proje eklendi!");
 }
 function delUrl(i){ST.urls.splice(i,1);persist();}
 function saveVault(){ST.notes=document.getElementById("secNotes").value;persist();toast("Kaydedildi!");}
@@ -176,14 +175,14 @@ function copyNotes(){navigator.clipboard.writeText(document.getElementById("secN
 function updPass(){var np=document.getElementById("newPass").value.trim();if(!np)return;ST.pass=np;persist();toast("\u015eifre g\u00fcncellendi!");}
 function renderAll(){
 var sel=document.getElementById("prjSel"),h="<option value=''>-- Proje Sec --</option>",i;
-for(i=0;i<ST.urls.length;i++)h+="<option value='"+ST.urls[i].code+"'>"+ST.urls[i].name+"</option>";
+for(i=0;i<ST.urls.length;i++)h+="<option value='"+ST.urls[i].code+"'>"+ST.urls[i].code+"</option>";
 sel.innerHTML=h;
 var uh="";
-for(i=0;i<ST.urls.length;i++)uh+="<div class='uitem'><div><div class='uname'>"+ST.urls[i].name+"</div><div class='uurl'>"+ST.urls[i].url+"</div></div><button class='btn-r' onclick='delUrl("+i+")'>Sil</button></div>";
+for(i=0;i<ST.urls.length;i++)uh+="<div class='uitem'><div><div class='uname'>"+ST.urls[i].code+"</div><div class='uurl'>"+ST.urls[i].url+"</div></div><button class='btn-r' onclick='delUrl("+i+")'>Sil</button></div>";
 document.getElementById("urlList").innerHTML=uh;
 var fh="";
 if(ST.files.length){for(i=0;i<ST.files.length;i++)fh+="<div class='uitem'><div class='uname'>"+ST.files[i].name+"</div><div class='row'><button class='btn-g' style='padding:5px 8px;margin:0;font-size:12px' onclick='unlockFile("+i+")'>Ac</button><button class='btn-r' onclick='delFile("+i+")'>Sil</button></div></div>";}
-else{fh="<div class='out' style='margin-bottom:0'>Ready</div>";}
+else{fh="<div class='out'>Ready</div>";}
 document.getElementById("fileList").innerHTML=fh;
 document.getElementById("secNotes").value=ST.notes||"";
 }
@@ -193,3 +192,4 @@ setLang("tr");renderAll();
 </script>
 </body>
 </html>
+
