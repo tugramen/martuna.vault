@@ -216,3 +216,9 @@ if(ST.files.length){for(i=0;i<ST.files.length;i++)fh+="<div class='uitem'><div c
 else{fh="<div class='out'>Ready</div>";}
 document.getElementById("fileList").innerHTML=fh;
 }
+function fixVp(){if(window.visualViewport){document.body.style.height=window.visualViewport.height+"px";window.scrollTo(0,0);}}
+if(window.visualViewport)window.visualViewport.addEventListener("resize",fixVp);
+setLang("tr");renderAll();
+</script>
+</body>
+</html>
