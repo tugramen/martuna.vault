@@ -3,51 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
-<title>MAREN VAULT LAB</title>
+<title>MARTUNA</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{position:fixed;top:0;left:0;width:100%;height:100%;max-height:100%;margin:0;padding:0;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;background:#070d0b;color:#e2e8f0;font-family:-apple-system,'SF Pro Display',system-ui,sans-serif}
-.app{width:100%;height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom) 12px;max-width:100%}
-.top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;background:#0b1411;border:1px solid #065f46;border-radius:14px;padding:10px 14px;margin:8px 0}
-.brand{font-weight:900;font-size:16px;color:#34d399;letter-spacing:.5px}
-.tbtns{display:flex;gap:6px}
-.tbtn{background:#022c22;border:1px solid #065f46;color:#a7f3d0;padding:6px 10px;border-radius:10px;font-weight:700;font-size:13px}
+.app{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom) 12px}
+.top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;background:#0b1411;border:1px solid #065f46;border-radius:14px;padding:8px 12px;margin-top:8px}
+.brand{font-weight:900;font-size:15px;color:#34d399;letter-spacing:.6px}
+.tbtns{display:flex;gap:5px}
+.tbtn{background:#022c22;border:1px solid #065f46;color:#a7f3d0;padding:4px 9px;border-radius:99px;font-weight:700;font-size:11px}
 .tbtn.act{background:#10b981;color:#022c22;border-color:#10b981}
-.main{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:12px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.info{background:#0b1411;border:1px solid #134e4a;border-radius:14px;padding:10px}
-.ilbl{font-size:11px;color:#6ee7b7;font-weight:700;margin-bottom:2px}
-.ival{font-family:monospace;font-size:13px;color:#f8fafc}
-.card{background:#0b1411;border:1px solid #065f46;border-radius:16px;padding:14px;margin-bottom:10px}
-.ctitle{font-size:16px;font-weight:800;color:#34d399;margin:0 0 10px}
+.main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:hidden;padding:8px 0}
+.card{background:#0b1411;border:1px solid #065f46;border-radius:16px;padding:14px}
+.ctitle{font-size:15px;font-weight:800;color:#34d399;margin:0 0 10px}
 input,select,textarea{width:100%;background:#040807;border:1px solid #115e59;color:#f8fafc;padding:10px;border-radius:10px;font-size:16px;margin-bottom:8px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:#10b981}
-.row{display:flex;gap:8px}
+.row{display:flex;gap:8px;align-items:center}
 .btn{width:100%;border:0;padding:11px;border-radius:10px;font-weight:800;font-size:15px;margin-bottom:6px}
 .btn-g{background:#10b981;color:#022c22}
 .btn-y{background:#facc15;color:#090d0c}
 .btn-o{background:#040807;border:1px solid #10b981;color:#34d399}
-.btn-r{background:#f97316;color:#fff;padding:6px 10px;border:0;border-radius:8px;font-weight:700;font-size:12px}
+.btn-r{background:#f97316;color:#fff;padding:5px 10px;border:0;border-radius:99px;font-weight:700;font-size:11px}
+.pill-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.pill-btn{background:#022c22;border:1px solid #10b981;color:#34d399;padding:6px 14px;border-radius:99px;font-weight:800;font-size:12px}
+.pill-del{background:#1c1917;border:1px solid #f97316;color:#fdba74;padding:6px 14px;border-radius:99px;font-weight:800;font-size:12px}
+.fname{font-size:12px;color:#a7f3d0;font-family:monospace;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .out{background:#030706;border:1px dashed #065f46;padding:10px;border-radius:10px;font-family:monospace;font-size:13px;color:#6ee7b7;word-break:break-all;margin-bottom:8px}
-.note{font-size:12px;color:#6ee7b7;margin-top:4px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#10b981;color:#022c22;padding:10px 18px;border-radius:14px;font-weight:800;font-size:14px;z-index:99;display:none}
+.note{font-size:12px;color:#6ee7b7;margin-top:2px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#10b981;color:#022c22;padding:9px 16px;border-radius:99px;font-weight:800;font-size:13px;z-index:99;display:none}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;align-items:center;justify-content:center;padding:12px}
-.mbox{width:100%;max-width:540px;max-height:88%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#08100e;border:1px solid #10b981;border-radius:16px;padding:14px}
+.mbox{width:100%;max-width:520px;max-height:86%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#08100e;border:1px solid #10b981;border-radius:16px;padding:14px}
 .mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.mtitle{font-size:17px;font-weight:900;color:#34d399}
-.xbtn{background:#1e293b;color:#fff;border:0;border-radius:8px;padding:6px 12px;font-weight:800}
+.mtitle{font-size:16px;font-weight:900;color:#34d399}
+.xbtn{background:#1e293b;color:#fff;border:0;border-radius:99px;padding:5px 11px;font-weight:800;font-size:12px}
 .sec{background:#0b1512;border:1px solid #065f46;border-radius:12px;padding:12px;margin-bottom:10px}
-.stitle{font-size:14px;font-weight:800;color:#34d399;margin:0 0 8px}
+.stitle{font-size:13px;font-weight:800;color:#34d399;margin:0 0 8px}
 .uitem{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#040807;border:1px solid #115e59;border-radius:10px;padding:8px 10px;margin-bottom:6px}
 .uname{font-size:13px;font-weight:800;color:#f8fafc}
-.uurl{font-size:12px;color:#34d399;word-break:break-all}
-@media (min-width:768px){.main{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}.grid2{grid-column:1 / -1}}
+.uurl{font-size:11px;color:#34d399;word-break:break-all}
+@media (min-width:768px){.main{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}}
 </style>
 </head>
 <body>
 <div class="app">
 <div class="top">
-<div class="brand">MAREN VAULT LAB</div>
+<div class="brand">MARTUNA</div>
 <div class="tbtns">
 <button id="bEn" class="tbtn" onclick="setLang('en')">EN</button>
 <button id="bTr" class="tbtn act" onclick="setLang('tr')">TR</button>
@@ -55,15 +55,11 @@ input:focus,select:focus,textarea:focus{border-color:#10b981}
 </div>
 </div>
 <div class="main">
-<div class="grid2">
-<div class="info"><div class="ilbl">MODE</div><div class="ival">OFFLINE APK READY</div></div>
-<div class="info"><div class="ilbl">ENGINE</div><div class="ival">HMAC-SHA256 / AES</div></div>
-</div>
 <div class="card">
 <div class="ctitle" id="tLic">1. Imzali Lisans Uretici</div>
 <select id="prjSel" onchange="pickPrj()"></select>
-<input id="licApp" value="SIDE" placeholder="Project Code">
-<div class="row">
+<input id="licApp" value="SIDE" placeholder="Proje Kodu">
+<div class="row" style="margin-bottom:8px">
 <select id="licDur" style="margin-bottom:0">
 <option value="7">7 Days</option>
 <option value="30">30 Days</option>
@@ -72,20 +68,20 @@ input:focus,select:focus,textarea:focus{border-color:#10b981}
 </select>
 <button class="btn btn-y" style="margin-bottom:0" onclick="genLic()">Generate</button>
 </div>
-<div class="out" id="licOut" style="margin-top:8px">...</div>
-<button class="btn btn-o" onclick="copyLic()">Copy License</button>
+<div class="out" id="licOut">...</div>
+<button class="btn btn-o" style="margin-bottom:0" onclick="copyLic()">Copy License</button>
 </div>
 <div class="card">
 <div class="ctitle" id="tVlt">2. AES-256 Kasa Kilitleyici (.mrn)</div>
-<input type="file" id="vFile">
+<input type="file" id="vFile" style="display:none" onchange="onFilePick()">
+<div class="pill-row">
+<button type="button" class="pill-btn" onclick="document.getElementById('vFile').click()">Dosya Sec</button>
+<button type="button" class="pill-del" onclick="clearFile()">Dosya Sil</button>
+<span class="fname" id="fName">Secili dosya yok</span>
+</div>
 <input type="password" id="vPass" placeholder="Vault File Password">
 <button class="btn btn-g" onclick="lockFile()">Lock to Vault (.mrn)</button>
 <div class="note" id="vNote">Locked files sync to Admin Vault</div>
-</div>
-<div class="card">
-<div class="ctitle" id="tPng">3. Sunucu Hiz Testi</div>
-<button class="btn btn-g" onclick="testPing()">Test Speed</button>
-<div class="out" id="pngOut" style="margin-top:6px;margin-bottom:0">...</div>
 </div>
 </div>
 </div>
@@ -109,12 +105,11 @@ input:focus,select:focus,textarea:focus{border-color:#10b981}
 <script>
 var SEC="MAREN_MASTER_HMAC_2027_KEY";
 var DEF_URLS=[
-{name:"COSKUN SIDE",code:"SIDE",url:atob("aHR0cHM6Ly9jb3NrdW5zaWRlLmNvc2tpbmVrdW4xMC53b3JrZXJzLmRldi8=")},
-{name:"MARTUNA COFFEE",code:"COFF",url:atob("aHR0cHM6Ly9tYXJ0dW5hLWNvZmZlZS5jb3NraW5la3VuMTAud29ya2Vycy5kZXYv")},
-{name:"AUTO SHOWROOM",code:"AUTO",url:atob("aHR0cHM6Ly9hdXRvLXNob3djYXNlLmNvc2tpbmVrdW4xMC53b3JrZXJzLmRldi8=")},
-{name:"WEBB AI",code:"WEBB",url:atob("aHR0cHM6Ly9tYXJlbndlYmJidWlsZGVyLmNvc2tpbmVrdW4xMC53b3JrZXJzLmRldi8=")},
-{name:"CALL ANALYTICS",code:"CALL",url:atob("aHR0cHM6Ly9tYXJlbi1jYWxsLWFpLmNvc2tpbmVrdW4xMC53b3JrZXJzLmRldi8=")},
-{name:"SAAS STORE",code:"SAAS",url:atob("aHR0cHM6Ly9tYXJlbi1zYWFzLXBvcnRhbC5jb3NraW5la3VuMTAud29ya2Vycy5kZXYv")}
+{name:"SIDE",code:"SIDE",url:atob("aHR0cHM6Ly9jb3NrdW5zaWRlLmNvc2tpbmVrdW4xMC53b3JrZXJzLmRldi8=")},
+{name:"COFF",code:"COFF",url:atob("aHR0cHM6Ly9tYXJ0dW5hLWNvZmZlZS5jb3NraW5la3VuMTAud29ya2Vycy5kZXYv")},
+{name:"AUTO",code:"AUTO",url:atob("aHR0cHM6Ly9hdXRvLXNob3djYXNlLmNvc2tpbmVrdW4xMC53b3JrZXJzLmRldi8=")},
+{name:"CALL",code:"CALL",url:atob("aHR0cHM6Ly9tYXJlbi1jYWxsLWFpLmNvc2tpbmVrdW4xMC53b3JrZXJzLmRldi8=")},
+{name:"SAAS",code:"SAAS",url:atob("aHR0cHM6Ly9tYXJlbi1zYWFzLXBvcnRhbC5jb3NraW5la3VuMTAud29ya2Vycy5kZXYv")}
 ];
 var rawSt=localStorage.getItem("mrn_vault_offline");
 var ST=rawSt?JSON.parse(rawSt):{pass:"martunaJ",urls:DEF_URLS,notes:"",files:[]};
@@ -125,8 +120,10 @@ document.getElementById("bEn").className=l==="en"?"tbtn act":"tbtn";
 document.getElementById("bTr").className=l==="tr"?"tbtn act":"tbtn";
 document.getElementById("tLic").textContent=l==="tr"?"1. \u0130mzal\u0131 Lisans \u00dcretici":"1. Signed License Generator";
 document.getElementById("tVlt").textContent=l==="tr"?"2. AES-256 Kasa Kilitleyici (.mrn)":"2. AES-256 Vault Locker (.mrn)";
-document.getElementById("tPng").textContent=l==="tr"?"3. Sunucu H\u0131z Testi":"3. Edge Ping";
+document.getElementById("fName").textContent=document.getElementById("vFile").files[0]?document.getElementById("vFile").files[0].name:(l==="tr"?"Secili dosya yok":"No file selected");
 }
+function onFilePick(){var f=document.getElementById("vFile").files[0];document.getElementById("fName").textContent=f?f.name:"Secili dosya yok";}
+function clearFile(){document.getElementById("vFile").value="";document.getElementById("fName").textContent="Secili dosya yok";toast("Dosya temizlendi");}
 function genLic(){
 var app=(document.getElementById("licApp").value||"SIDE").trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
 var days=parseInt(document.getElementById("licDur").value,10);
@@ -142,65 +139,3 @@ document.getElementById("licOut").textContent="MRN-"+msg+"-"+hex.toUpperCase();
 }
 function copyLic(){navigator.clipboard.writeText(document.getElementById("licOut").textContent);toast("Kopyaland\u0131!");}
 function pickPrj(){var v=document.getElementById("prjSel").value;if(v)document.getElementById("licApp").value=v;}
-function lockFile(){
-var f=document.getElementById("vFile").files[0],pw=document.getElementById("vPass").value;
-if(!f||!pw){toast("Dosya ve \u015fifre girin!");return;}
-var r=new FileReader();
-r.onload=function(){
-var u=new Uint8Array(r.result),bin="",i;
-for(i=0;i<u.length;i++)bin+=String.fromCharCode(u[i]);
-ST.files.push({name:f.name+".mrn",orig:f.name,pass:pw,data:btoa(bin)});
-persist();document.getElementById("vNote").textContent="Kilitlendi: "+f.name+".mrn";toast("Dosya kilitlendi!");
-};
-r.readAsArrayBuffer(f);
-}
-function unlockFile(i){
-var pw=document.getElementById("decPass").value,item=ST.files[i];
-if(pw!==item.pass){toast("Hatal\u0131 dosya \u015fifresi!");return;}
-if(window.Android&&window.Android.saveFile){window.Android.saveFile(item.orig,item.data);return;}
-var bin=atob(item.data),arr=new Uint8Array(bin.length),j;
-for(j=0;j<bin.length;j++)arr[j]=bin.charCodeAt(j);
-var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([arr]));a.download=item.orig;a.click();
-}
-function delFile(i){ST.files.splice(i,1);persist();}
-function testPing(){
-var t0=performance.now();
-fetch(atob("aHR0cHM6Ly8xLjEuMS4xL2Nkbi1jZ2kvdHJhY2U="),{mode:"no-cors"}).then(function(){
-document.getElementById("pngOut").textContent="ONLINE: "+Math.round(performance.now()-t0)+" ms";
-}).catch(function(){
-document.getElementById("pngOut").textContent="OFFLINE MODE ("+Math.round(performance.now()-t0)+" ms)";
-});
-}
-function openPwModal(){document.getElementById("admPwIn").value="";document.getElementById("pwModal").style.display="flex";}
-function closeModal(id){document.getElementById(id).style.display="none";}
-function checkAdmPw(){
-if(document.getElementById("admPwIn").value!==ST.pass){toast("Hatal\u0131 \u015eifre!");return;}
-closeModal("pwModal");document.getElementById("admModal").style.display="flex";renderAll();
-}
-function addUrl(){
-var n=document.getElementById("uName").value.trim(),c=document.getElementById("uCode").value.trim().toUpperCase(),u=document.getElementById("uLink").value.trim();
-if(!n||!c)return;ST.urls.push({name:n,code:c,url:u||atob("aHR0cHM6Ly8=")});persist();toast("URL eklendi!");
-}
-function delUrl(i){ST.urls.splice(i,1);persist();}
-function saveVault(){ST.notes=document.getElementById("secNotes").value;persist();toast("Kaydedildi!");}
-function copyNotes(){navigator.clipboard.writeText(document.getElementById("secNotes").value);toast("Notlar kopyaland\u0131!");}
-function updPass(){var np=document.getElementById("newPass").value.trim();if(!np)return;ST.pass=np;persist();toast("\u015eifre g\u00fcncellendi!");}
-function renderAll(){
-var sel=document.getElementById("prjSel"),h="<option value=''>-- Proje Sec --</option>",i;
-for(i=0;i<ST.urls.length;i++)h+="<option value='"+ST.urls[i].code+"'>"+ST.urls[i].name+" ("+ST.urls[i].code+")</option>";
-sel.innerHTML=h;
-var uh="";
-for(i=0;i<ST.urls.length;i++)uh+="<div class='uitem'><div><div class='uname'>"+ST.urls[i].name+" ("+ST.urls[i].code+")</div><div class='uurl'>"+ST.urls[i].url+"</div></div><button class='btn-r' onclick='delUrl("+i+")'>Sil</button></div>";
-document.getElementById("urlList").innerHTML=uh;
-var fh="";
-if(ST.files.length){for(i=0;i<ST.files.length;i++)fh+="<div class='uitem'><div class='uname'>"+ST.files[i].name+"</div><div class='row'><button class='btn-g' style='padding:5px 8px;margin:0;font-size:12px' onclick='unlockFile("+i+")'>Ac</button><button class='btn-r' onclick='delFile("+i+")'>Sil</button></div></div>";}
-else{fh="<div class='out' style='margin-bottom:0'>Ready</div>";}
-document.getElementById("fileList").innerHTML=fh;
-document.getElementById("secNotes").value=ST.notes||"";
-}
-function fixVp(){if(window.visualViewport){document.body.style.height=window.visualViewport.height+"px";window.scrollTo(0,0);}}
-if(window.visualViewport)window.visualViewport.addEventListener("resize",fixVp);
-setLang("tr");renderAll();
-</script>
-</body>
-</html>
