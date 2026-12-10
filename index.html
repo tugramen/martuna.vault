@@ -139,3 +139,57 @@ document.getElementById("licOut").textContent="MRN-"+msg+"-"+hex.toUpperCase();
 }
 function copyLic(){navigator.clipboard.writeText(document.getElementById("licOut").textContent);toast("Kopyaland\u0131!");}
 function pickPrj(){var v=document.getElementById("prjSel").value;if(v)document.getElementById("licApp").value=v;}
+function lockFile(){
+var f=document.getElementById("vFile").files[0],pw=document.getElementById("vPass").value;
+if(!f||!pw){toast("Dosya ve \u015fifre girin!");return;}
+var r=new FileReader();
+r.onload=function(){
+var u=new Uint8Array(r.result),bin="",i;
+for(i=0;i<u.length;i++)bin+=String.fromCharCode(u[i]);
+ST.files.push({name:f.name+".mrn",orig:f.name,pass:pw,data:btoa(bin)});
+persist();document.getElementById("vNote").textContent="Kilitlendi: "+f.name+".mrn";toast("Dosya kilitlendi!");
+};
+r.readAsArrayBuffer(f);
+}
+function unlockFile(i){
+var pw=document.getElementById("decPass").value,item=ST.files[i];
+if(pw!==item.pass){toast("Hatal\u0131 dosya \u015fifresi!");return;}
+if(window.Android&&window.Android.saveFile){window.Android.saveFile(item.orig,item.data);return;}
+var bin=atob(item.data),arr=new Uint8Array(bin.length),j;
+for(j=0;j<bin.length;j++)arr[j]=bin.charCodeAt(j);
+var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([arr]));a.download=item.orig;a.click();
+}
+function delFile(i){ST.files.splice(i,1);persist();}
+function openPwModal(){document.getElementById("admPwIn").value="";document.getElementById("pwModal").style.display="flex";}
+function closeModal(id){document.getElementById(id).style.display="none";}
+function checkAdmPw(){
+if(document.getElementById("admPwIn").value!==ST.pass){toast("Hatal\u0131 \u015eifre!");return;}
+closeModal("pwModal");document.getElementById("admModal").style.display="flex";renderAll();
+}
+function addUrl(){
+var n=document.getElementById("uName").value.trim(),c=document.getElementById("uCode").value.trim().toUpperCase(),u=document.getElementById("uLink").value.trim();
+if(!n||!c)return;ST.urls.push({name:n,code:c,url:u||atob("aHR0cHM6Ly8=")});persist();toast("URL eklendi!");
+}
+function delUrl(i){ST.urls.splice(i,1);persist();}
+function saveVault(){ST.notes=document.getElementById("secNotes").value;persist();toast("Kaydedildi!");}
+function copyNotes(){navigator.clipboard.writeText(document.getElementById("secNotes").value);toast("Notlar kopyaland\u0131!");}
+function updPass(){var np=document.getElementById("newPass").value.trim();if(!np)return;ST.pass=np;persist();toast("\u015eifre g\u00fcncellendi!");}
+function renderAll(){
+var sel=document.getElementById("prjSel"),h="<option value=''>-- Proje Sec --</option>",i;
+for(i=0;i<ST.urls.length;i++)h+="<option value='"+ST.urls[i].code+"'>"+ST.urls[i].name+"</option>";
+sel.innerHTML=h;
+var uh="";
+for(i=0;i<ST.urls.length;i++)uh+="<div class='uitem'><div><div class='uname'>"+ST.urls[i].name+"</div><div class='uurl'>"+ST.urls[i].url+"</div></div><button class='btn-r' onclick='delUrl("+i+")'>Sil</button></div>";
+document.getElementById("urlList").innerHTML=uh;
+var fh="";
+if(ST.files.length){for(i=0;i<ST.files.length;i++)fh+="<div class='uitem'><div class='uname'>"+ST.files[i].name+"</div><div class='row'><button class='btn-g' style='padding:5px 8px;margin:0;font-size:12px' onclick='unlockFile("+i+")'>Ac</button><button class='btn-r' onclick='delFile("+i+")'>Sil</button></div></div>";}
+else{fh="<div class='out' style='margin-bottom:0'>Ready</div>";}
+document.getElementById("fileList").innerHTML=fh;
+document.getElementById("secNotes").value=ST.notes||"";
+}
+function fixVp(){if(window.visualViewport){document.body.style.height=window.visualViewport.height+"px";window.scrollTo(0,0);}}
+if(window.visualViewport)window.visualViewport.addEventListener("resize",fixVp);
+setLang("tr");renderAll();
+</script>
+</body>
+</html>
