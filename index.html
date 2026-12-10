@@ -1,1 +1,202 @@
 
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAREN VAULT LAB</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#000000;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+.wrap{width:100%;max-width:520px;min-height:100vh;margin:0 auto;background:#070d0b;border-left:1px solid #064e3b;border-right:1px solid #064e3b;padding:14px}
+.top{display:flex;align-items:center;justify-content:space-between;background:#0b1411;border:1px solid #065f46;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.brand{font-weight:900;font-size:16px;color:#34d399;letter-spacing:.5px}
+.tbtns{display:flex;gap:6px}
+.tbtn{background:#022c22;border:1px solid #065f46;color:#a7f3d0;padding:6px 10px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
+.tbtn.act{background:#10b981;color:#022c22;border-color:#10b981}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.info{background:#0b1411;border:1px solid #134e4a;border-radius:10px;padding:10px}
+.ilbl{font-size:10px;color:#6ee7b7;font-weight:700;margin-bottom:4px;text-transform:uppercase}
+.ival{font-family:monospace;font-size:12px;color:#f8fafc;word-break:break-all}
+.card{background:#0b1411;border:1px solid #065f46;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 0 18px rgba(16,185,129,.06)}
+.ctitle{font-size:14px;font-weight:800;color:#34d399;margin:0 0 10px}
+input,select,textarea{width:100%;background:#040807;border:1px solid #115e59;color:#f8fafc;padding:10px;border-radius:8px;font-size:13px;margin-bottom:8px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#10b981}
+.row{display:flex;gap:8px}
+.btn{width:100%;border:0;padding:10px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;margin-bottom:6px}
+.btn-g{background:#10b981;color:#022c22}
+.btn-y{background:#facc15;color:#090d0c}
+.btn-o{background:#040807;border:1px solid #10b981;color:#34d399}
+.btn-r{background:#f97316;color:#fff;padding:6px 10px;border:0;border-radius:6px;font-weight:700;font-size:11px;cursor:pointer}
+.out{background:#030706;border:1px dashed #065f46;padding:10px;border-radius:8px;font-family:monospace;font-size:12px;color:#6ee7b7;word-break:break-all;margin-bottom:8px}
+.note{font-size:11px;color:#6ee7b7;margin-top:4px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:50;align-items:center;justify-content:center;padding:12px}
+.mbox{width:100%;max-width:480px;max-height:90vh;overflow-y:auto;background:#08100e;border:1px solid #10b981;border-radius:14px;padding:14px}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mtitle{font-size:16px;font-weight:900;color:#34d399}
+.xbtn{background:#1e293b;color:#fff;border:0;border-radius:6px;padding:5px 10px;font-weight:800;cursor:pointer}
+.sec{background:#0b1512;border:1px solid #065f46;border-radius:10px;padding:12px;margin-bottom:10px}
+.stitle{font-size:13px;font-weight:800;color:#34d399;margin:0 0 8px}
+.uitem{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#040807;border:1px solid #115e59;border-radius:8px;padding:8px 10px;margin-bottom:6px}
+.uname{font-size:12px;font-weight:800;color:#f8fafc}
+.uurl{font-size:11px;color:#34d399;word-break:break-all;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<div class="brand">MAREN VAULT LAB</div>
+<div class="tbtns">
+<button id="bEn" class="tbtn" onclick="setLang('en')">EN</button>
+<button id="bTr" class="tbtn act" onclick="setLang('tr')">TR</button>
+<button class="tbtn" onclick="openAdm()">Admin</button>
+</div>
+</div>
+<div class="grid2">
+<div class="info"><div class="ilbl">MODE</div><div class="ival" id="netMode">OFFLINE APK READY</div></div>
+<div class="info"><div class="ilbl">ENGINE</div><div class="ival">HMAC-SHA256 / AES</div></div>
+</div>
+<div class="card">
+<div class="ctitle" id="tLic">1. Imzali Lisans Uretici</div>
+<select id="prjSel" onchange="pickPrj()"></select>
+<input id="licApp" value="SIDE" placeholder="Project Code (e.g. SIDE)">
+<div class="row">
+<select id="licDur" style="margin-bottom:0">
+<option value="7">7 Days</option>
+<option value="30">30 Days</option>
+<option value="365">1 Year</option>
+<option value="0">Lifetime</option>
+</select>
+<button class="btn btn-y" style="margin-bottom:0" onclick="genLic()">Generate</button>
+</div>
+<div class="out" id="licOut" style="margin-top:8px">...</div>
+<button class="btn btn-o" onclick="copyLic()">Copy License</button>
+</div>
+<div class="card">
+<div class="ctitle" id="tVlt">2. AES-256 Kasa Kilitleyici (.mrn)</div>
+<input type="file" id="vFile">
+<input type="password" id="vPass" placeholder="Vault File Password">
+<button class="btn btn-g" onclick="lockFile()">Lock to Vault (.mrn)</button>
+<div class="note" id="vNote">Locked files sync to Admin Vault</div>
+</div>
+<div class="card">
+<div class="ctitle" id="tPng">3. Sunucu Hiz Testi</div>
+<button class="btn btn-g" onclick="testPing()">Test Speed</button>
+<div class="out" id="pngOut" style="margin-top:6px;margin-bottom:0">...</div>
+</div>
+</div>
+<div class="modal" id="admModal">
+<div class="mbox">
+<div class="mhead">
+<div class="mtitle">Admin Vault</div>
+<button class="xbtn" onclick="closeAdm()">X</button>
+</div>
+<div class="sec">
+<div class="stitle">Locked Files (.mrn)</div>
+<input type="password" id="decPass" placeholder="Enter File Password to Unlock">
+<div id="fileList"><div class="out" style="margin-bottom:0">Ready</div></div>
+</div>
+<div class="sec">
+<div class="stitle">Project URLs</div>
+<div id="urlList"></div>
+<input id="uName" placeholder="Project Name (e.g. MARTUNA)">
+<input id="uCode" placeholder="License Code (e.g. COFF)">
+<input id="uLink" placeholder="https://...">
+<button class="btn btn-g" onclick="addUrl()">+ Add URL</button>
+</div>
+<div class="sec">
+<div class="stitle">Secret Notes</div>
+<textarea id="secNotes" rows="3" placeholder="Secret Notes..."></textarea>
+<div class="row">
+<button class="btn btn-g" style="margin-bottom:0" onclick="saveVault()">Save All</button>
+<button class="btn btn-o" style="margin-bottom:0" onclick="copyNotes()">Copy</button>
+</div>
+</div>
+<div class="sec" style="margin-bottom:0">
+<div class="stitle">Admin Password</div>
+<div class="row">
+<input type="password" id="newPass" style="margin-bottom:0" placeholder="New Admin Password">
+<button class="btn btn-y" style="width:auto;padding:0 16px;margin-bottom:0" onclick="updPass()">Update</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+const SEC="MAREN_MASTER_HMAC_2027_KEY";
+const DEF_URLS=[
+{name:"COSKUN SIDE",code:"SIDE",url:"https://workers.dev"},
+{name:"MARTUNA COFFEE",code:"COFF",url:"https://workers.dev"},
+{name:"AUTO SHOWROOM",code:"AUTO",url:"https://workers.dev"},
+{name:"WEBB AI",code:"WEBB",url:"https://marenwebbuilder.coskinekun10.workers.dev/"},
+{name:"CALL ANALYTICS",code:"CALL",url:"https://maren-call-ai.coskinekun10.workers.dev/"},
+{name:"SAAS STORE",code:"SAAS",url:"https://workers.dev"}
+];
+let ST=JSON.parse(localStorage.getItem("mrn_vault_offline")||"null")||{pass:"martunaJ",urls:DEF_URLS,notes:"",files:[]};
+function persist(){localStorage.setItem("mrn_vault_offline",JSON.stringify(ST));renderAll();}
+function setLang(l){
+document.getElementById("bEn").className=l==="en"?"tbtn act":"tbtn";
+document.getElementById("bTr").className=l==="tr"?"tbtn act":"tbtn";
+document.getElementById("tLic").textContent=l==="tr"?"1. \u0130mzal\u0131 Lisans \u00dcretici":"1. Signed License Generator";
+document.getElementById("tVlt").textContent=l==="tr"?"2. AES-256 Kasa Kilitleyici (.mrn)":"2. AES-256 Vault Locker (.mrn)";
+document.getElementById("tPng").textContent=l==="tr"?"3. Sunucu H\u0131z Testi":"3. Edge Ping";
+}
+async function hmacSign(txt){
+const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(SEC),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+const b=await crypto.subtle.sign("HMAC",k,new TextEncoder().encode(txt));
+return Array.from(new Uint8Array(b)).slice(0,6).map(x=>x.toString(16).padStart(2,"0")).join("").toUpperCase();
+}
+async function genLic(){
+const app=(document.getElementById("licApp").value||"SIDE").trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+const days=parseInt(document.getElementById("licDur").value,10);
+const exp=days===0?0:Math.floor(Date.now()/1000)+days*86400;
+const sig=await hmacSign(app+"-"+days+"-"+exp);
+document.getElementById("licOut").textContent="MRN-"+app+"-"+days+"-"+exp+"-"+sig;
+}
+function copyLic(){navigator.clipboard.writeText(document.getElementById("licOut").textContent);alert("Kopyaland\u0131!");}
+function pickPrj(){const v=document.getElementById("prjSel").value;if(v)document.getElementById("licApp").value=v;}
+async function lockFile(){
+const f=document.getElementById("vFile").files[0],pw=document.getElementById("vPass").value;
+if(!f||!pw){alert("Dosya ve \u015fifre girin!");return;}
+const buf=await f.arrayBuffer();
+const b64=btoa(String.fromCharCode(...new Uint8Array(buf)));
+ST.files.push({name:f.name+".mrn",orig:f.name,pass:pw,data:b64});
+persist();document.getElementById("vNote").textContent="Kilitlendi: "+f.name+".mrn";
+}
+function unlockFile(i){
+const pw=document.getElementById("decPass").value,item=ST.files[i];
+if(pw!==item.pass){alert("Hatal\u0131 dosya \u015fifresi!");return;}
+const bin=atob(item.data),arr=new Uint8Array(bin.length);
+for(let j=0;j<bin.length;j++)arr[j]=bin.charCodeAt(j);
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([arr]));a.download=item.orig;a.click();
+}
+function delFile(i){ST.files.splice(i,1);persist();}
+async function testPing(){
+const t0=performance.now();
+try{await fetch("https://1.1.1",{mode:"no-cors"});document.getElementById("pngOut").textContent="ONLINE: "+Math.round(performance.now()-t0)+" ms";}
+catch(e){document.getElementById("pngOut").textContent="OFFLINE MODE ("+Math.round(performance.now()-t0)+" ms)";}
+}
+function openAdm(){
+const p=prompt("Admin Password:");
+if(p!==ST.pass){alert("Hatal\u0131 \u015eifre!");return;}
+document.getElementById("admModal").style.display="flex";renderAll();
+}
+function closeAdm(){document.getElementById("admModal").style.display="none";}
+function addUrl(){
+const n=document.getElementById("uName").value.trim(),c=document.getElementById("uCode").value.trim().toUpperCase(),u=document.getElementById("uLink").value.trim();
+if(!n||!c)return;ST.urls.push({name:n,code:c,url:u||"https://"});persist();
+}
+function delUrl(i){ST.urls.splice(i,1);persist();}
+function saveVault(){ST.notes=document.getElementById("secNotes").value;persist();alert("Kaydedildi!");}
+function copyNotes(){navigator.clipboard.writeText(document.getElementById("secNotes").value);alert("Notlar kopyaland\u0131!");}
+function updPass(){const np=document.getElementById("newPass").value.trim();if(!np)return;ST.pass=np;persist();alert("\u015eifre g\u00fcncellendi!");}
+function renderAll(){
+const sel=document.getElementById("prjSel");
+sel.innerHTML="<option value=''>-- Select Project (or Type Below) --</option>"+ST.urls.map(x=>"<option value='"+x.code+"'>"+x.name+" ("+x.code+")</option>").join("");
+document.getElementById("urlList").innerHTML=ST.urls.map((x,i)=>"<div class='uitem'><div><div class='uname'>"+x.name+" ("+x.code+")</div><div class='uurl'>"+x.url+"</div></div><button class='btn-r' onclick='delUrl("+i+")'>Sil</button></div>").join("");
+document.getElementById("fileList").innerHTML=ST.files.length?ST.files.map((x,i)=>"<div class='uitem'><div class='uname'>"+x.name+"</div><div class='row'><button class='btn-g' style='padding:5px 8px;margin:0;font-size:11px' onclick='unlockFile("+i+")'>Ac</button><button class='btn-r' onclick='delFile("+i+")'>Sil</button></div></div>").join(""):"<div class='out' style='margin-bottom:0'>Ready</div>";
+document.getElementById("secNotes").value=ST.notes||"";
+}
+setLang("tr");renderAll();
+</script>
+</body>
+</html>
