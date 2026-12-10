@@ -15,7 +15,7 @@ html,body{position:fixed;top:0;left:0;width:100%;height:100%;max-height:100%;mar
 .tbtn.act{background:#10b981;color:#022c22;border-color:#10b981}
 .main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px;overflow:hidden}
 .card{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#0c1713,#08100d);border:1px solid #065f46;border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-.card2{justify-content:flex-start;gap:11px}
+.card2{justify-content:space-between}
 .ctitle{font-size:16px;font-weight:800;color:#34d399;margin:0}
 input,select{width:100%;background:#040907;border:1px solid #115e59;color:#f8fafc;padding:10px 12px;border-radius:12px;font-size:16px;margin:0;outline:none}
 input:focus,select:focus{border-color:#10b981;box-shadow:0 0 0 2px rgba(16,185,129,.2)}
@@ -57,7 +57,7 @@ input:focus,select:focus{border-color:#10b981;box-shadow:0 0 0 2px rgba(16,185,1
 </div>
 <div class="main">
 <div class="card">
-<div class="ctitle" id="tLic">1. \u0130mzal\u0131 Lisans \u00dcretici</div>
+<div class="ctitle" id="tLic">1. &#304;mzal&#305; Lisans &#220;retici</div>
 <select id="prjSel" onchange="pickPrj()"></select>
 <input id="licApp" value="SIDE" placeholder="Code">
 <div class="row">
@@ -72,10 +72,15 @@ input:focus,select:focus{border-color:#10b981;box-shadow:0 0 0 2px rgba(16,185,1
 <input type="file" id="vFile" style="display:none" onchange="onFilePick()">
 <div class="row">
 <button class="pill pill-g" id="bPick" onclick="document.getElementById('vFile').click()">Dosya Sec</button>
-<button class="pill pill-r" onclick="clearFile()">Dosya Sil</button>
+<button class="pill pill-r" id="bClr" onclick="clearFile()">Dosya Sil</button>
 </div>
 <input type="password" class="in-sm" id="vPass" placeholder="Vault File Password">
 <button class="btn btn-g" onclick="lockFile()">Lock to Vault (.mrn)</button>
+<input type="file" id="bkFile" accept=".json,application/json" style="display:none" onchange="importBackup()">
+<div class="row">
+<button class="btn btn-y" style="padding:10px;font-size:13px" id="bExp" onclick="exportBackup()">Yedek Al (.json)</button>
+<button class="btn btn-y" style="padding:10px;font-size:13px" id="bImp" onclick="document.getElementById('bkFile').click()">Yedek Y&#252;kle</button>
+</div>
 <div class="note" id="vNote">Locked files sync to Admin Vault</div>
 </div>
 </div>
@@ -117,6 +122,9 @@ document.getElementById("bTr").className=l==="tr"?"tbtn act":"tbtn";
 document.getElementById("tLic").textContent=l==="tr"?"1. \u0130mzal\u0131 Lisans \u00dcretici":"1. Signed License Generator";
 document.getElementById("tVlt").textContent=l==="tr"?"2. AES-256 Kasa Kilitleyici (.mrn)":"2. AES-256 Vault Locker (.mrn)";
 document.getElementById("bPick").textContent=l==="tr"?"Dosya Sec":"Select File";
+document.getElementById("bClr").textContent=l==="tr"?"Dosya Sil":"Clear File";
+document.getElementById("bExp").textContent=l==="tr"?"Yedek Al (.json)":"Backup (.json)";
+document.getElementById("bImp").textContent=l==="tr"?"Yedek Y\u00fckle":"Restore (.json)";
 }
 function onFilePick(){var f=document.getElementById("vFile").files[0];if(f)toast(f.name);}
 function clearFile(){document.getElementById("vFile").value="";toast("Dosya silindi");}
@@ -146,6 +154,34 @@ ST.files.push({name:f.name+".mrn",orig:f.name,pass:pw,data:btoa(bin)});
 persist();document.getElementById("vNote").textContent="Kilitlendi: "+f.name+".mrn";toast("Dosya kilitlendi!");
 };
 r.readAsArrayBuffer(f);
+}
+function exportBackup(){
+var d=new Date(),fn="martuna_vault_"+d.getFullYear()+"_"+("0"+(d.getMonth()+1)).slice(-2)+"_"+("0"+d.getDate()).slice(-2)+".json";
+var js=JSON.stringify(ST);
+if(window.Android&&window.Android.saveFile){
+var b64=btoa(unescape(encodeURIComponent(js)));
+window.Android.saveFile(fn,b64);
+toast("Yedek indirildi: "+fn);
+return;
+}
+var a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([js],{type:"application/json"}));
+a.download=fn;a.click();
+toast("Yedek indirildi: "+fn);
+}
+function importBackup(){
+var inp=document.getElementById("bkFile"),f=inp.files[0];
+if(!f)return;
+var r=new FileReader();
+r.onload=function(){
+try{
+var d=JSON.parse(r.result);
+if(!d||!Array.isArray(d.urls)||!Array.isArray(d.files)){toast("Ge\u00e7ersiz yedek dosyas\u0131!");inp.value="";return;}
+ST={pass:d.pass||"martunaJ",urls:d.urls,files:d.files};
+persist();inp.value="";toast("Yedek ba\u015far\u0131yla y\u00fcklendi!");
+}catch(e){toast("Dosya okunamad\u0131!");inp.value="";}
+};
+r.readAsText(f);
 }
 function unlockFile(i){
 var pw=document.getElementById("decPass").value,item=ST.files[i];
@@ -180,9 +216,3 @@ if(ST.files.length){for(i=0;i<ST.files.length;i++)fh+="<div class='uitem'><div c
 else{fh="<div class='out'>Ready</div>";}
 document.getElementById("fileList").innerHTML=fh;
 }
-function fixVp(){if(window.visualViewport){document.body.style.height=window.visualViewport.height+"px";window.scrollTo(0,0);}}
-if(window.visualViewport)window.visualViewport.addEventListener("resize",fixVp);
-setLang("tr");renderAll();
-</script>
-</body>
-</html>
